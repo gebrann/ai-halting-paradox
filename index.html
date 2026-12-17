@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can an AI Predict if Code Will Run Forever?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Can an AI Predict if Code Will Run Forever?</h1>
+            <p>Alan Turing proved in 1936 that some problems are impossible for any machine to solve</p>
+        </header>
+        <section id="step-1">
+            <h2>1. U try first</h2>
+            <p>Look at da code below. Will it stop/halt, or will it loop forever?</p>
+
+            <pre id="codeDisplay">
+                let x = 1;
+                while (x > 0) {
+                    x++;
+                }
+            </pre>
+            <div class="controls">
+                <button id="btnHalt">It'll halt</button>
+                <button id="btnLoop">It'll loop infinitely</button>
+                <button id="btnNextSnippet">Next Snippet</button>
+            </div>
+            <p id="userFeedback"></p>
+        </section>
+        <section id="step-2">
+            <h2>2. Enter da "all-knowing" AI</h2>
+            <p>Imagine we build a magical AI called <strong>Oracle</strong> that can analyze any kind of code n predict if it halts or loops</p>
+            <div class="machine-box">
+                <div id="oracleOutput">Oracle Prediction: waiting..</div>
+                <button id="runOracle">Ask Oracle</button>
+            </div>
+        </section>
+        <section id="step-3">
+            <h2>3. da Paradox machine</h2>
+            <p>What if we write a mischievous program called <strong>Paradox</strong> that asks Oracle what it'll do, n deliberately does the exact opposite?</p>
+            <pre>
+                function Paradox() {
+                    if (Oracle(Paradox) === "HALT") {
+                        while (true) {} // Loop forever
+                    } else {
+                        return; // Halt immediately
+                    }
+                }
+            </pre>
+            <p>Test both possibilities below to see what happens:</p>
+            <div class="paradox-box">
+                <div class="controls">
+                    <button id="btnForceHalt">Suppose Oracle predicts HALT</button>
+                    <button id="btnForceLoop">Suppose Oracle predicts LOOP</button>
+                </div>
+                <div id="paradoxResult"></div>
+            </div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
