@@ -15,5 +15,5 @@ Built With
 How to Run Locally
 
 1. Clone this repository:
-git clone https://github.com/YOUR_USERNAME/halting-problem-explorable.git
+git clone https://github.com/gebrann/ai-halting-paradox.git
 2. Open index.html directly in your browser.
