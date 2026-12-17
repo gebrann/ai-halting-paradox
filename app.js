@@ -2,7 +2,7 @@ const snippets = [
     {
         code: `let x = 1;\nwhile (x > 0) {\n x++;\n}`,
         answer: "loop",
-        explanation: "x starts at 1, it'll keep increasing, so it stays > 0 forever"
+        explanation: "x starts at 1 and keeps increasing. JavaScript eventually loses integer precision, so x++ stops changing the value while x stays positive."
     },
     {
         code: `let count = 10;\nwhile (count > 0) {\n count -= 2;\n}`,
@@ -17,7 +17,7 @@ const snippets = [
     {
         code: `let sum = 0.1 + 0.2;\nwhile (sum !== 0.3) {\n // Wait for 0.3\n}`,
         answer: "loop",
-        explanation: "in js floating-point math, 0.1 + 0.2 equals 0.30000000000000004, so it'll never equals 0.3"
+        explanation: "in js floating-point math, 0.1 + 0.2 equals 0.30000000000000004, so it'll never equal 0.3"
     }
 ];
 
@@ -47,12 +47,46 @@ document.getElementById("btnNextSnippet").addEventListener("click", () => {
     oracleOutput.textContent = "Oracle Prediction: Waiting...";
 });
 
+// step trace one Collatz number at a time
+let traceNumber = 7;
+let traceStep = 0;
+const traceNumberDisplay = document.getElementById("traceNumber");
+const traceStatus = document.getElementById("traceStatus");
+const traceFeedback = document.getElementById("traceFeedback");
+
+function updateTrace() {
+    traceNumberDisplay.textContent = traceNumber;
+    traceStatus.textContent = `Step ${traceStep}`;
+    if (traceNumber === 1) {
+        traceFeedback.textContent = "Reached 1! This sequence halts.";
+        document.getElementById("btnTraceNext").disabled = true;
+    } else {
+        traceFeedback.textContent = traceNumber % 2 === 0
+            ? `${traceNumber} is even, so the next step divides it by 2.`
+            : `${traceNumber} is odd, so the next step multiplies it by 3 and adds 1.`;
+    }
+}
+
+document.getElementById("btnTraceNext").addEventListener("click", () => {
+    if (traceNumber === 1) return;
+    traceNumber = traceNumber % 2 === 0 ? traceNumber / 2 : 3 * traceNumber + 1;
+    traceStep++;
+    updateTrace();
+});
+
+document.getElementById("btnTraceReset").addEventListener("click", () => {
+    traceNumber = 7;
+    traceStep = 0;
+    document.getElementById("btnTraceNext").disabled = false;
+    updateTrace();
+});
+
 document.getElementById("runOracle").addEventListener("click", () => {
     const actual = snippets[currentSnippet].answer.toUpperCase();
     oracleOutput.textContent = "Oracle's analyzing code...";
     setTimeout(() => {
-        oracleOutput.textContent = `Oracle says dis code will ${actual}`
-    }, 500);    
+        oracleOutput.textContent = `Simulated Oracle prediction: ${actual}`;
+    }, 500);
 });
 
 let testedHalt = false;
@@ -61,7 +95,7 @@ let testedLoop = false;
 function checkParadoxCompletion() {
     if (testedHalt && testedLoop) {
         paradoxResult.innerHTML = `
-        <div style="margin-top: 12px; padding: 10px; border-left: 4px solid #dc2626; background-color: #fef2f2;">
+        <div class="proof-result">
             <strong>Proof complete:</strong> Whether Oracle predicts HALT or LOOP, Paradox forces it to be wrong. An all-knowing Halting AI is logically impossible!
         </div>
         `;
@@ -73,7 +107,7 @@ document.getElementById("btnForceHalt").addEventListener("click", () => {
     paradoxResult.innerHTML = `
     <p><strong>Oracle predicts:</strong> "Paradox will HALT."</p>
     <p><strong>Paradox reacts:</strong> Reads Oracle's output and enters an <code>infinite loop</code>!</p>
-    <p style="color: #dc2626;"><strong>CONTRADICTION:</strong> Oracle said it stops, but it runs forever.</p>
+    <p class="contradiction"><strong>CONTRADICTION:</strong> Oracle said it stops, but it runs forever.</p>
     `;
     checkParadoxCompletion();
 });
@@ -83,7 +117,9 @@ document.getElementById("btnForceLoop").addEventListener("click", () => {
     paradoxResult.innerHTML = `
     <p><strong>Oracle predicts:</strong> "Paradox will LOOP FOREVER."</p>
     <p><strong>Paradox reacts:</strong> Reads Oracle's output and immediately <code>stops (halts)</code>!</p>
-    <p style="color: #dc2626;"><strong>CONTRADICTION:</strong> Oracle said it loops forever, but it stopped.</p>
+    <p class="contradiction"><strong>CONTRADICTION:</strong> Oracle said it loops forever, but it stopped.</p>
     `;
     checkParadoxCompletion();
 });
+
+updateTrace();
