@@ -75,7 +75,7 @@ document.getElementById("btnForceHalt").addEventListener("click", () => {
     <p><strong>Paradox reacts:</strong> Reads Oracle's output and enters an <code>infinite loop</code>!</p>
     <p style="color: #dc2626;"><strong>CONTRADICTION:</strong> Oracle said it stops, but it runs forever.</p>
     `;
-    checkedParadoxCompletion();
+    checkParadoxCompletion();
 });
 
 document.getElementById("btnForceLoop").addEventListener("click", () => {
