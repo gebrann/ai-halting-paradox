@@ -15,7 +15,6 @@
         <section id="step-1">
             <h2>1. U try first</h2>
             <p>Look at da code below. Will it stop/halt, or will it loop forever?</p>
-
             <pre id="codeDisplay">
                 let x = 1;
                 while (x > 0) {
@@ -29,16 +28,31 @@
             </div>
             <p id="userFeedback"></p>
         </section>
+        <section id="trace-step">
+            <h2>2. Trace da execution</h2>
+            <p>Let's follow the Collatz sequence starting at 7. If the number is even, divide it by 2. If it's odd, multiply it by 3 and add 1.</p>
+            <div class="trace-box">
+                <div id="traceNumber">7</div>
+                <p id="traceStatus">Step 0 — ready to start.</p>
+                <div class="controls">
+                    <button id="btnTraceNext">Next Step</button>
+                    <button id="btnTraceReset">Reset</button>
+                </div>
+                <p id="traceFeedback">Can this sequence reach 1?</p>
+            </div>
+            <p>For 7, the sequence eventually reaches 1. This is an example, not a proof that every positive integer does.</p>
+        </section>
         <section id="step-2">
-            <h2>2. Enter da "all-knowing" AI</h2>
-            <p>Imagine we build a magical AI called <strong>Oracle</strong> that can analyze any kind of code n predict if it halts or loops</p>
+            <h2>3. Enter da "all-knowing" AI</h2>
+            <p>Imagine we build a magical AI called <strong>Oracle</strong> that can analyze any program n predict if it halts or loops.</p>
+            <p class="note">This Oracle is hypothetical. The demo below uses the known answers in this small list; it does not actually solve the Halting Problem.</p>
             <div class="machine-box">
                 <div id="oracleOutput">Oracle Prediction: waiting..</div>
                 <button id="runOracle">Ask Oracle</button>
             </div>
         </section>
         <section id="step-3">
-            <h2>3. da Paradox machine</h2>
+            <h2>4. da Paradox machine</h2>
             <p>What if we write a mischievous program called <strong>Paradox</strong> that asks Oracle what it'll do, n deliberately does the exact opposite?</p>
             <pre>
                 function Paradox() {
@@ -49,6 +63,7 @@
                     }
                 }
             </pre>
+            <p>This thought experiment assumes Oracle can predict every program, including programs that use Oracle's own prediction.</p>
             <p>Test both possibilities below to see what happens:</p>
             <div class="paradox-box">
                 <div class="controls">
