@@ -132,3 +132,23 @@ button:active {
 #paradoxResult p:last-child {
     margin-bottom: 0;
 }
+
+footer {
+    max-width: 680px;
+    margin: 2rem auto 0;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+footer a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
