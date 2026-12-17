@@ -14,7 +14,6 @@ Built With
 
 How to Run Locally
 
-1. Clone this repository:bash
+1. Clone this repository:
 git clone https://github.com/YOUR_USERNAME/halting-problem-explorable.git
-Use code with caution.
 2. Open index.html directly in your browser.
